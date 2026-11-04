@@ -49,7 +49,13 @@ export const metadata: Metadata = {
   },
   category: "technology",
   icons: {
-    icon: "https://z-cdn.chatglm.cn/z-ai/static/logo.svg",
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "48x48", type: "image/x-icon" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: "/apple-icon.png",
   },
   openGraph: {
     title: "Scribd Downloader — Download Documents as PDF",
@@ -59,7 +65,7 @@ export const metadata: Metadata = {
     siteName: "Scribd Downloader",
     images: [
       {
-        url: "https://z-cdn.chatglm.cn/z-ai/static/logo.svg",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "Scribd Downloader",
@@ -73,7 +79,7 @@ export const metadata: Metadata = {
     title: "Scribd Downloader — Download Documents as PDF",
     description:
       "Free tool to download Scribd documents as searchable, editable PDFs. No signup, no extension, works on mobile.",
-    images: ["https://z-cdn.chatglm.cn/z-ai/static/logo.svg"],
+    images: ["/og-image.png"],
   },
   robots: {
     index: true,
