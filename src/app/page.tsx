@@ -309,6 +309,7 @@ export default function Home() {
         setUrl('')
         setDocInfo(null)
         setError(null)
+        setNeedsBrowserExtract(false)
       }
     },
   })
@@ -348,6 +349,10 @@ export default function Home() {
         setNeedsBrowserExtract(true)
         setDocInfo(null)
         setLoading(false)
+        toast.warning('Scribd blocked the direct fetch', {
+          description:
+            'No problem — use the quick 3-step bookmarklet right below the search bar.',
+        })
         return
       }
 
@@ -817,6 +822,7 @@ export default function Home() {
                                 setUrl('')
                                 setDocInfo(null)
                                 setError(null)
+                                setNeedsBrowserExtract(false)
                                 inputRef.current?.focus()
                               }}
                               className="p-1.5 rounded-md text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
@@ -851,6 +857,67 @@ export default function Home() {
                 </Button>
               </div>
             </motion.form>
+
+            {/* Direct-fetch blocked — immediate explainer right under the search bar */}
+            <AnimatePresence>
+              {needsBrowserExtract && !loading && !docInfo && (
+                <motion.div
+                  initial={{ opacity: 0, y: -8, height: 0 }}
+                  animate={{ opacity: 1, y: 0, height: 'auto' }}
+                  exit={{ opacity: 0, y: -8, height: 0 }}
+                  transition={{ duration: 0.3 }}
+                  className="mx-auto max-w-2xl mt-3 overflow-hidden"
+                >
+                  <div className="rounded-xl border border-amber-500/40 bg-amber-500/5 p-4 text-left">
+                    <p className="text-sm font-semibold flex items-center gap-2">
+                      <Zap className="h-4 w-4 text-amber-500 shrink-0" />
+                      Scribd blocked the direct download
+                    </p>
+                    <p className="text-xs text-muted-foreground mt-1.5">
+                      Scribd's Cloudflare protection stops our server from reading the page —
+                      so your browser needs to grab it instead. It takes about 10 seconds:
+                    </p>
+                    <div className="space-y-2.5 mt-3">
+                      <div className="flex items-start gap-2.5">
+                        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary text-primary-foreground text-[10px] font-bold shrink-0 mt-0.5">1</span>
+                        <div className="flex-1">
+                          <p className="text-xs text-muted-foreground">
+                            Drag this button to your bookmarks bar:
+                          </p>
+                          <span className="block mt-1.5">
+                            <span
+                              dangerouslySetInnerHTML={{
+                                __html: `<a href="${bookmarkletHref}" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary text-primary-foreground rounded-md text-xs font-semibold cursor-grab hover:opacity-90 active:cursor-grabbing transition-opacity"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Extract Scribd</a>`,
+                              }}
+                            />
+                          </span>
+                        </div>
+                      </div>
+                      <div className="flex items-start gap-2.5">
+                        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary text-primary-foreground text-[10px] font-bold shrink-0 mt-0.5">2</span>
+                        <p className="text-xs text-muted-foreground">
+                          Open the <strong>Scribd document</strong> page in a new tab
+                        </p>
+                      </div>
+                      <div className="flex items-start gap-2.5">
+                        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary text-primary-foreground text-[10px] font-bold shrink-0 mt-0.5">3</span>
+                        <p className="text-xs text-muted-foreground">
+                          Click <strong>"Extract Scribd"</strong> from your bookmarks bar — a
+                          new tab opens here with the download ready.
+                        </p>
+                      </div>
+                    </div>
+                    {isMobile && (
+                      <p className="text-[11px] text-muted-foreground/80 mt-3 pt-2 border-t border-amber-500/20">
+                        📱 <strong>Mobile:</strong> Long-press the button → "Copy link" → bookmark
+                        any page → edit the bookmark's URL → paste the code. Then open the Scribd
+                        page, type <strong>"extract"</strong> in the address bar and tap the suggestion.
+                      </p>
+                    )}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             {/* Trust indicators */}
             <motion.div
@@ -991,30 +1058,6 @@ export default function Home() {
                     >
                       <X className="h-3.5 w-3.5" />
                     </Button>
-                  </AlertDescription>
-                </Alert>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-
-        {/* Simple message when server can't reach Scribd */}
-        <div className="container mx-auto max-w-3xl px-4">
-          <AnimatePresence>
-            {needsBrowserExtract && !loading && !docInfo && (
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                className="mt-6"
-              >
-                <Alert className="border-primary/30 bg-primary/5">
-                  <Zap className="h-4 w-4 text-primary" />
-                  <AlertTitle className="text-primary">Use the bookmarklet above</AlertTitle>
-                  <AlertDescription>
-                    Scribd blocks direct server access. Follow the 3 steps above — drag the
-                    "Extract Scribd" button to your bookmarks bar, open the Scribd page, and click it.
-                    {isMobile && ' On mobile: tap the address bar, type "extract", tap the suggestion.'}
                   </AlertDescription>
                 </Alert>
               </motion.div>
